@@ -1,0 +1,68 @@
+@baseUrl = http://localhost:3000
+
+### Каталог квитків (включно з даними з onModuleInit)
+GET {{baseUrl}}/tickets
+
+### Пошук з лімітом
+GET {{baseUrl}}/tickets?search=матч&limit=1
+
+### Створення квитка — slug генерується автоматично
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "title": "Стендап шоу 2026",
+  "price": 450,
+  "venue": "Caribbean Club",
+  "sector": 1,
+  "seatNumber": 12
+}
+
+### Пошук за slug
+GET {{baseUrl}}/tickets/slug/stendap-shou-2026
+
+### Пошук за ID
+GET {{baseUrl}}/tickets/2
+
+### Замовлення з дійсним productId
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "productId": "1",
+  "quantity": 2,
+  "customerEmail": "student@college.edu"
+}
+
+### Ще одне замовлення
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "productId": "2",
+  "quantity": 4
+}
+
+### Неіснуючий квиток — 404
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "productId": "tk-404",
+  "quantity": 1
+}
+
+### Некоректна кількість — 400
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "productId": "1",
+  "quantity": 0
+}
+
+### Список замовлень
+GET {{baseUrl}}/orders
+
+### Scope demo (повторіть кілька разів)
+GET {{baseUrl}}/tickets/scope/demo
